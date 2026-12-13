@@ -9,8 +9,7 @@ This is an evaluation study, not a predictor. It asks whether protein sequence (
 This is a first snapshot of the analysis scripts. It does **not** yet contain:
 
 - the label-building scripts (aging resources, Reactome and MSigDB mapping, `labels_634.csv`);
-- the dataset (`model_ready_dataset_v6.csv`, the CD-HIT cluster file, the Pfam table `domains/uniprot_pfam.tsv` and the saved folds); these will be added once their redistribution terms are confirmed;
-- a licence.
+- the dataset (`model_ready_dataset_v6.csv`, the CD-HIT cluster file, the Pfam table `domains/uniprot_pfam.tsv` and the saved folds); these will be added once their redistribution terms are confirmed.
 
 The scripts have not been re-run from a clean checkout of this repository. They are copied as used on the analysis server and still contain its absolute paths (`/srv/jupyterlab/workspace/Fibrosis/...`) in `make_folds.py` and the `run_*.sh` files; change these before running elsewhere. `run_final_controls.sh` also waits for a process ID that only existed on that server. There is no script for stage 2 of the MCNN sweep (the window-size comparison was followed by stage 3 with the winner, windows 8, 16 and 32).
 
@@ -45,3 +44,7 @@ Python 3.11.15, scikit-learn 1.9.0, PyTorch 2.13.0 (CUDA 13.0 build), NumPy 2.0.
 
 - MCNN settings were chosen in stages on the same folds used for evaluation, so MCNN results are optimistic.
 - Only one language model (ESM-2, 650M parameters) was evaluated.
+
+## Licence
+
+The code is released under the MIT licence (see `LICENSE`). The licence covers the scripts only. The data resources the labels and features come from keep their own terms, and the ESM-2 weights and the `fair-esm` package are distributed by their authors under their own licence.
