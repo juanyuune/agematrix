@@ -8,11 +8,11 @@ This is an evaluation study, not a predictor. It asks whether protein sequence (
 
 This is a first snapshot of the analysis scripts. It does **not** yet contain:
 
-- the label-building scripts, and the code for the random-pathway control and the MCNN sweeps;
+- the label-building scripts (aging resources, Reactome and MSigDB mapping, `labels_634.csv`);
 - the dataset (`model_ready_dataset_v6.csv`, the CD-HIT cluster file, the Pfam table `domains/uniprot_pfam.tsv` and the saved folds); these will be added once their redistribution terms are confirmed;
 - a licence.
 
-The scripts have not been re-run from a clean checkout of this repository.
+The scripts have not been re-run from a clean checkout of this repository. They are copied as used on the analysis server and still contain its absolute paths (`/srv/jupyterlab/workspace/Fibrosis/...`) in `make_folds.py` and the `run_*.sh` files; change these before running elsewhere. `run_final_controls.sh` also waits for a process ID that only existed on that server. There is no script for stage 2 of the MCNN sweep (the window-size comparison was followed by stage 3 with the winner, windows 8, 16 and 32).
 
 ## Scripts (`code/`)
 
@@ -28,6 +28,10 @@ Run from the folder that holds the dataset (the scripts read `model_ready_datase
 | `gate_checks.py` | Cross-source transfer and similarity pruning |
 | `exp1_exp5.py` | Class B against Overlap, and cluster-bootstrap confidence intervals with paired differences |
 | `exp4_family.py`, `exp6_domain_strata.py` | Domain-grouped evaluation and domain strata (exploratory) |
+| `exp3_null.py` | Random-pathway control (post hoc): ECM replaced by other Reactome pathways; needs the MSigDB Reactome gene-set file and an HGNC table as inputs |
+| `make_folds.py` | Builds the stratified grouped folds (5 folds, 10 repeats, seeds 0 to 9) from the CD-HIT clusters |
+| `run_stage1.sh`, `run_stage3.sh`, `run_stage4.sh`, `run_final_controls.sh` | MCNN settings sweeps (windows, filters, hidden units) and the final-configuration controls, all on the same folds as the evaluation |
+| `fix_model_role.py` | Corrects a stale descriptive column in the dataset files; does not affect any result |
 
 ## Clustering
 

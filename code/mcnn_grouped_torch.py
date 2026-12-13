@@ -80,6 +80,7 @@ for s, f in folds.items():
             tet = torch.from_numpy(te).to(dev)
             for i in range(0, len(te), a.batch_size): out.append(F.softmax(model(Xg[tet[i:i + a.batch_size]].float()), 1).cpu().numpy())
         oof[te] = np.vstack(out); print(f'repeat {s} fold {k} done', flush=True)
+        del model, opt; torch.cuda.empty_cache()
     np.save(os.path.join(a.out, f'oof_repeat{s}.npy'), oof)
     pred = oof.argmax(1); per = []
     for c in range(3):
