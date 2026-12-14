@@ -9,13 +9,13 @@ This is an evaluation study, not a predictor. It asks whether protein sequence (
 This is a first snapshot of the analysis scripts. It does **not** yet contain:
 
 - the code that cleans the Olink assay list (Supplementary Table 2) and retrieves sequences from UniProt; `build_labels.py` starts from the cleaned list of 2,929 accessions;
-- the dataset (`model_ready_dataset_v6.csv`, the CD-HIT cluster file, the Pfam table `domains/uniprot_pfam.tsv` and the saved folds); these will be added once their redistribution terms are confirmed.
+- the CD-HIT cluster file, the Pfam table `domains/uniprot_pfam.tsv` and the saved folds; these will be added once their redistribution terms are confirmed. The dataset itself is in `data/` (see `data/DATA_SOURCES.md` for the sources and their licences).
 
 The scripts have not been re-run from a clean checkout of this repository. They are copied as used on the analysis server and still contain its absolute paths (`/srv/jupyterlab/workspace/Fibrosis/...`) in `make_folds.py` and the `run_*.sh` files; change these before running elsewhere. `run_final_controls.sh` also waits for a process ID that only existed on that server. There is no script for stage 2 of the MCNN sweep (the window-size comparison was followed by stage 3 with the winner, windows 8, 16 and 32).
 
 ## Scripts (`code/`)
 
-Run from the folder that holds the dataset (the scripts read `model_ready_dataset_v6.csv` and `by_label/labeled_cdhit40%.clstr` by relative path). The `../code/` paths in the script headers assume a sibling `fasta/` working folder.
+Run from the folder that holds the dataset (copy `data/model_ready_dataset_v6.csv` there; the scripts read `model_ready_dataset_v6.csv` and `by_label/labeled_cdhit40%.clstr` by relative path). The `../code/` paths in the script headers assume a sibling `fasta/` working folder.
 
 | Script | Purpose |
 |---|---|
