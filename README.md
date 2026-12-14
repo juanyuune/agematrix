@@ -34,7 +34,7 @@ Tests (no GPU, a few seconds): `python -m pytest -q`. They check the dataset's c
 
 | Script | Purpose |
 |---|---|
-| `esm2_embed_npz.py` | ESM-2 650M mean-pooled embeddings (layer 33; windows of 1,022 residues, stride 512, for longer proteins) |
+| `esm2_embed_npz.py` | ESM-2 mean-pooled embeddings (650M, layer 33, by default; `--model` selects another fair-esm ESM-2 model; windows of 1,022 residues, stride 512, for longer proteins) |
 | `esm2_residue_npy.py` | Per-residue ESM-2 embeddings for the convolutional network |
 | `pipeline.py` | Baselines, grouped folds, linear models, metrics, secreted-only analysis |
 | `shuffle_control_linear.py` | Shuffled-label control for the linear models |
@@ -47,6 +47,8 @@ Tests (no GPU, a few seconds): `python -m pytest -q`. They check the dataset's c
 | `prepare_inputs.py` | Writes the two FASTA files from the dataset (byte-identical to the files used on the server) |
 | `make_folds.py` | Rebuilds the stratified grouped folds (5 folds, 10 repeats, seeds 0 to 9) from the CD-HIT clusters and checks them against `pipeline.make_folds` |
 | `run_single_windows_reconstructed.sh`, `run_stage1.sh`, `run_stage3.sh`, `run_stage4.sh`, `run_final_controls.sh` | MCNN settings sweeps (single windows, window combinations, filters, hidden units) and the final-configuration controls, all on the same folds as the evaluation. The first is a reconstruction (see above) |
+| `mcnn_nested.py` | MCNN with nested cross-validation (architecture chosen inside each outer training set), so the outer scores are not optimistic from tuning on the evaluation folds |
+| `exp7_sensitivity.py` | Class and cluster counts, cluster-bootstrap intervals per class, and the linear-model comparison with the Overlap proteins removed |
 | `fix_model_role.py` | Corrects a stale descriptive column in the dataset files; does not affect any result |
 
 ## Clustering

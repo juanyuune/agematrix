@@ -1,7 +1,10 @@
 """ESM-2 (650M) mean-pooled embeddings for a multi-record FASTA, saved as .npz for pipeline.py.
-Uses the same fair-esm model you already use (esm.pretrained.esm2_t33_650M_UR50D, layer 33).
+Default model: esm.pretrained.esm2_t33_650M_UR50D, layer 33 (the model used in the paper).
+Other fair-esm ESM-2 models can be chosen with --model (for example esm2_t30_150M_UR50D); the representation of the model's last layer
+is used. Check the model name against the installed fair-esm version before a long run.
 Usage:
   python esm2_embed_npz.py -in by_label/labeled_634.fasta -out esm2_650M_labeled.npz
+  python esm2_embed_npz.py -in by_label/labeled_634.fasta -out esm2_150M_labeled.npz --model esm2_t30_150M_UR50D
 Header must start with the UniProt accession: >ACCESSION|GENE|GROUP|length
 Sequences longer than 1022 residues are cut into overlapping 1022-residue windows (stride 512) and
 all residue vectors are averaged (our design choice; report it in Methods).
@@ -31,10 +34,12 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("-in", "--path_input", required=True)
     ap.add_argument("-out", "--path_output", required=True)
+    ap.add_argument("--model", default="esm2_t33_650M_UR50D")
     a = ap.parse_args()
     dev = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     logging.info("Loading ESM-2 on %s", dev)
-    model, alphabet = esm.pretrained.esm2_t33_650M_UR50D()
+    model, alphabet = getattr(esm.pretrained, a.model)()
+    LAYER = model.num_layers; logging.info("model %s, representation layer %d", a.model, LAYER)
     model = model.to(dev).eval(); conv = alphabet.get_batch_converter()
     recs = read_fasta(a.path_input); logging.info("%d sequences", len(recs))
     accs, X, n_sub = [], [], 0
@@ -46,7 +51,7 @@ if __name__ == "__main__":
             tot, n = None, 0
             for w in windows(clean):
                 _, _, tok = conv([(acc, w)])
-                rep = model(tok.to(dev), repr_layers=[33], return_contacts=False)["representations"][33]
+                rep = model(tok.to(dev), repr_layers=[LAYER], return_contacts=False)["representations"][LAYER]
                 h = rep[0, 1:len(w)+1].float()          # drop <cls>; keep only real residues
                 tot = h.sum(0) if tot is None else tot + h.sum(0); n += h.shape[0]
             X.append((tot / n).cpu().numpy()); accs.append(acc)
