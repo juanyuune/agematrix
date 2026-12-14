@@ -1,6 +1,6 @@
 # Data dictionary for `model_ready_dataset_v6.csv`
 
-2,929 rows (one per Olink Explore 3072 protein, no duplicate accessions) and 26 columns. All values are stored as text in the file; flags are `0` or `1`. Label columns are rebuilt by `code/build_labels.py` (see the README).
+2,929 rows (one per Olink Explore 3072 protein, no duplicate accessions) and 25 columns. All values are stored as text in the file; flags are `0` or `1`. Label columns are rebuilt by `code/build_labels.py` (see the README).
 
 | Column | Meaning | Values |
 |---|---|---|
@@ -10,7 +10,6 @@
 | `gene_names` | UniProt gene names, space-separated | text |
 | `protein_name` | UniProt recommended name with synonyms in brackets | text |
 | `length_aa` | Sequence length in residues | integer |
-| `olink_assay_ids` | Identifier(s) of the assay in the Olink list; usually the accession, sometimes an isoform suffix or several identifiers joined with `_` or `;` | text |
 | `signal_peptide` | UniProt signal peptide annotation | `Yes`, `No` |
 | `subcellular_location` | UniProt subcellular-location text (contains evidence codes); empty for 180 proteins | text |
 | `sequence` | Amino acid sequence from UniProt | letters |
@@ -32,3 +31,5 @@
 | `model_role` | How the protein is used: labeled proteins are trained and tested on; Unlabeled proteins are locked, never used as negatives and not scored | text |
 
 The analysis uses only `group` and the sequence-derived or UniProt-derived features (`signal_peptide`, `subcellular_location`, `length_aa`, `sequence`). Identifier and name columns are for reference.
+
+Two columns of Supplementary Data 1 are left out of this public copy because Olink's terms for its panel list could not be found: the Explore 384 sub-panel and the Olink assay identifiers (which are the accessions, sometimes with an isoform suffix or several identifiers joined together).

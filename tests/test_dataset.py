@@ -13,7 +13,7 @@ def d():
 
 
 def test_shape_and_unique_accessions(d):
-    assert d.shape == (2929, 26)
+    assert d.shape == (2929, 25)
     assert d.uniprot_accession.is_unique
 
 
