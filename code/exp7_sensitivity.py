@@ -7,7 +7,7 @@ Part 1: class and cluster counts, and cluster-bootstrap 95% intervals (whole CD-
 10 repeats) for the 3-class MCC and the one-vs-rest AUC of each class, for the baselines and ESM-2 linear, on the main folds.
 Part 2: Overlap proteins removed. Class A against Class B only (596 proteins), new cluster-grouped folds built on that subset with the same
 seeds, same classifiers. Reports MCC and AUC (Class B as positive) with cluster-bootstrap intervals and the paired difference
-ESM-2 minus the best baseline.
+of ESM-2 minus each baseline (the baselines differ in which metric they are best on, so both are shown).
 The bootstrap and the interval method are the same as in exp1_exp5.py in spirit; this script is a separate, self-contained implementation.
 Settings (500 draws, 10 repeats) are proposals, not tuned.
 """
@@ -71,10 +71,10 @@ rows = []
 for k in O2:
     for j, nm in enumerate(['MCC', 'AUC (Class B positive)']):
         lo, hi = interval([b[j] for b in bs[k]]); rows.append([k, nm, round(pt[k][j], 3), round(lo, 3), round(hi, 3)])
-base = max(['SP+length+composition', 'UniProt location'], key=lambda k: pt[k][0])
-for j, nm in enumerate(['MCC', 'AUC (Class B positive)']):
-    diff = [e[j] - b[j] for e, b in zip(bs['ESM-2 linear'], bs[base])]; lo, hi = interval(diff)
-    rows.append([f'ESM-2 linear minus {base}', nm, round(pt['ESM-2 linear'][j] - pt[base][j], 3), round(lo, 3), round(hi, 3)])
+for base in ['SP+length+composition', 'UniProt location']:
+    for j, nm in enumerate(['MCC', 'AUC (Class B positive)']):
+        diff = [e[j] - b[j] for e, b in zip(bs['ESM-2 linear'], bs[base])]; lo, hi = interval(diff)
+        rows.append([f'ESM-2 linear minus {base}', nm, round(pt['ESM-2 linear'][j] - pt[base][j], 3), round(lo, 3), round(hi, 3)])
 R2 = pd.DataFrame(rows, columns=['model', 'statistic', 'estimate', 'ci_low', 'ci_high'])
-print(f'\nOverlap removed: {len(y2)} proteins (Class A {int((y2 == 0).sum())}, Class B {int((y2 == 1).sum())}); best baseline by MCC: {base}')
+print(f'\nOverlap removed: {len(y2)} proteins (Class A {int((y2 == 0).sum())}, Class B {int((y2 == 1).sum())})')
 print(R2.to_string(index=False)); R2.to_csv(f'{a.out}/overlap_removed.csv', index=False)
