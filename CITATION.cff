@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "If you use this code or dataset, please cite it as below."
+title: "Code and dataset for: Separating aging evidence from extracellular matrix annotation in the plasma proteome with sequence models under identity-grouped cross-validation"
+type: software
+authors:
+  - family-names: "Yuune"
+    given-names: "Juan Peter Timothy"
+    email: "s1149101@mail.yzu.edu.tw"
+    orcid: "https://orcid.org/0009-0001-0492-8434"
+repository-code: "https://github.com/juanyuune/agematrix"
+license: MIT
+keywords:
+  - proteomics
+  - aging
+  - extracellular matrix
+  - protein language model

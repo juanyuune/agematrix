@@ -66,6 +66,10 @@ Python 3.11.15, scikit-learn 1.9.0, PyTorch 2.13.0 (CUDA 13.0 build), NumPy 2.0.
 
 An AI model (Claude, Anthropic) was used to help with code, checking and manuscript drafting. The author reviewed the outputs and takes responsibility for them. The wording of the manuscript's AI-use statement is authoritative.
 
+## Citation
+
+See `CITATION.cff` (GitHub's "Cite this repository" button reads it). Cite the paper once it is published; no DOI has been issued for this repository.
+
 ## Licence
 
 The code is released under the MIT licence (see `LICENSE`). The licence covers the scripts only. The data resources the labels and features come from keep their own terms, and the ESM-2 weights and the `fair-esm` package are distributed by their authors under their own licence.
