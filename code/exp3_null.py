@@ -52,7 +52,7 @@ print(f'ECM core: {len(core_genes)} genes, {len(core_acc)} proteins (manuscript:
 assert len(core_genes) == 321 and len(core_acc) == 136, 'does not reproduce the manuscript counts; stop and check'
 assert core_acc == set(d.loc[d.ecm_core == 1, 'acc']), 'mapped ECM proteins differ from ecm_core column'
 
-z = np.load(a.features, allow_pickle=True)
+z = np.load(a.features, allow_pickle=False)
 fa = [str(x).split('|')[0] for x in z['acc']]
 X_all = dict(zip(fa, z['X']))
 missing = have - set(X_all)

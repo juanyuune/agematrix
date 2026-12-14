@@ -3,13 +3,12 @@ Edit the CONFIG block, then run:  python pipeline.py baselines
                                   python pipeline.py external --features esm2.npz
 Everything below uses settings PROPOSED in our discussion (5 folds, 10 repeats, C=0.1); none are confirmed standards.
 """
-import re, sys, argparse, numpy as np, pandas as pd
+import re, argparse, numpy as np, pandas as pd
 from sklearn.linear_model import LogisticRegression
-from sklearn.model_selection import StratifiedGroupKFold, StratifiedKFold
+from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.metrics import average_precision_score, roc_auc_score, matthews_corrcoef, confusion_matrix
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import make_pipeline
-from scipy.stats import mannwhitneyu
 
 # ---------------- CONFIG ----------------
 DATA = 'model_ready_dataset_v6.csv'          # 2,929 proteins + sequences + labels
@@ -110,7 +109,7 @@ def baselines(args):
         g = pd.read_csv(OPTIONAL_ANNOTATION, index_col=0).reindex(lab.uniprot_accession).fillna(0).values
         sets['Annotation + GO/InterPro'] = np.hstack([Xa, g]); sets['Sequence + annotation + GO/InterPro'] = np.hstack([Xs, Xa, g])
     if args.features:
-        z = np.load(args.features, allow_pickle=True); E = pd.DataFrame(z['X'], index=z['acc']).reindex(lab.uniprot_accession).values
+        z = np.load(args.features, allow_pickle=False); E = pd.DataFrame(z['X'], index=z['acc']).reindex(lab.uniprot_accession).values
         sets['ESM-2 (mean-pooled)'] = E; sets['ESM-2 + SP+length'] = np.hstack([E, np.log(lab.length_aa.astype(float).values)[:, None], sp])
     folds = make_folds(y, grp, range(N_REPEATS))
     pd.DataFrame({'accession': lab.uniprot_accession, 'group': lab.group, 'cluster': grp, **{f'fold_seed{s}': f for s, f in folds.items()}}).to_csv('folds_5x10.csv', index=False)
@@ -139,7 +138,7 @@ def external(args):
     Only run this if baselines/ESM-2 passed the decision rule."""
     df, lab, y, grp = load()
     ext = pd.read_csv(EXT, keep_default_na=False).set_index('uniprot_accession')
-    z = np.load(args.features, allow_pickle=True); E = pd.DataFrame(z['X'], index=z['acc'])
+    z = np.load(args.features, allow_pickle=False); E = pd.DataFrame(z['X'], index=z['acc'])
     Xl = E.reindex(lab.uniprot_accession).values
     unl = df[~df.group.isin(CLS)]
     Xu = E.reindex(unl.uniprot_accession).values

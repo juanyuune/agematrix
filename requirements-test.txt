@@ -1,0 +1,6 @@
+# Light set used by the tests and the continuous-integration workflow (no GPU, no model weights).
+numpy
+pandas
+scipy
+scikit-learn
+pytest

@@ -23,7 +23,7 @@ terms, vocab = P.loc_vocab(lab)
 Xa = P.ann_feats(lab, terms, vocab, sp)
 sets = {'SP+length+composition': Xs, 'Annotation (UniProt location)': Xa, 'Sequence+annotation': np.hstack([Xs, Xa])}
 if a.features:
-    z = np.load(a.features, allow_pickle=True)
+    z = np.load(a.features, allow_pickle=False)
     E = pd.DataFrame(z['X'], index=z['acc']).reindex(lab.uniprot_accession).values
     assert not np.isnan(E).any(), 'some labeled proteins have no embedding'
     sets['ESM-2 (mean-pooled)'] = E

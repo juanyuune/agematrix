@@ -18,7 +18,7 @@ import pipeline as P
 ap = argparse.ArgumentParser(); ap.add_argument('--features', required=True); a = ap.parse_args()
 df, lab, y, grp = P.load()
 Xs, sp = P.seq_feats(lab); terms, vocab = P.loc_vocab(lab); Xa = P.ann_feats(lab, terms, vocab, sp)
-z = np.load(a.features, allow_pickle=True)
+z = np.load(a.features, allow_pickle=False)
 E = pd.DataFrame(z['X'], index=z['acc']).reindex(lab.uniprot_accession).values
 assert not np.isnan(E).any(), 'missing embeddings for some labeled proteins'
 sets = {'SP+length+composition': Xs, 'Annotation (UniProt location)': Xa, 'ESM-2 (mean-pooled)': E}

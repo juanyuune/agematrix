@@ -6,16 +6,31 @@ This is an evaluation study, not a predictor. It asks whether protein sequence (
 
 ## Status of this repository
 
-This is a first snapshot of the analysis scripts. It does **not** yet contain:
+The dataset, the labeling script, the CD-HIT cluster file and the analysis scripts are here. Not included:
 
 - the code that cleans the Olink assay list (Supplementary Table 2) and retrieves sequences from UniProt; `build_labels.py` starts from the cleaned list of 2,929 accessions;
-- the CD-HIT cluster file, the Pfam table `domains/uniprot_pfam.tsv` and the saved folds; these will be added once their redistribution terms are confirmed. The dataset itself is in `data/` (see `data/DATA_SOURCES.md` for the sources and their licences).
+- the Pfam table `domains/uniprot_pfam.tsv` (needed by `exp4_family.py` and `exp6_domain_strata.py`) and the saved fold files, which are not in the repository;
+- the scripts that produced the supplementary tables and Figures 1 to 5, and the per-fold predictions;
+- the single-window MCNN sweep (stage 1 of Supplementary Table 11), which was run by hand. `code/run_single_windows_reconstructed.sh` is a reconstruction from the table note, not the original command.
 
-The scripts have not been re-run from a clean checkout of this repository. They are copied as used on the analysis server and still contain its absolute paths (`/srv/jupyterlab/workspace/Fibrosis/...`) in `make_folds.py` and the `run_*.sh` files; change these before running elsewhere. `run_final_controls.sh` also waits for a process ID that only existed on that server. There is no script for stage 2 of the MCNN sweep (the window-size comparison was followed by stage 3 with the winner, windows 8, 16 and 32).
+The scripts were copied from the analysis server and the server paths have been replaced by arguments or by the `FASTA_DIR` variable. Labels, clusters and folds were re-checked from this repository (the tests below and `code/build_labels.py`); the full model runs were not repeated from a clean checkout, because they need the GPU server and ESM-2 weights.
+
+## Workflow
+
+```
+pip install -r requirements.txt            # full set; requirements-test.txt is enough for the tests
+python code/prepare_inputs.py --outdir work          # writes work/by_label/labeled_634.fasta and work/model_ready_sequences_v6.fasta
+```
+
+1. Clustering (needs CD-HIT 4.8.1): `cd-hit -i work/by_label/labeled_634.fasta -o work/by_label/labeled_cdhit40% -c 0.4 -n 2 -g 1 -d 0`. The cluster file used in the paper is `data/by_label/labeled_cdhit40%.clstr` (571 clusters; membership was reproduced with these options on the analysis server).
+2. Folds: `python code/make_folds.py` checks the cluster file against the dataset and writes the long-format fold table; `python code/pipeline.py baselines` writes the wide `folds_5x10.csv` that the MCNN reads.
+3. Embeddings (GPU advised): `esm2_embed_npz.py` for the linear models and `esm2_residue_npy.py` for the MCNN.
+4. Models and controls: `pipeline.py`, `mcnn_grouped_torch.py`, the `run_*.sh` scripts and the `exp*.py` scripts, as in the table below. Scripts are written to run from a working folder (`FASTA_DIR`) that holds `pipeline.py`, the dataset, `by_label/` and the embeddings.
+5. Labels only: `python code/build_labels.py --proteins <csv with uniprot_accession> --hgnc hgnc_complete_set.txt --cellage cellage3.tsv --signatures signatures1.csv --genage genage_human.csv --saul <Saul et al. 2022 supplementary workbook with a sheet named "human"> --reactome c2.cp.reactome.v2026.2.Hs.symbols.gmt --out labels.csv`. The workbook that worked was the Saul et al. 2022 supplementary file named MOESM4; the MOESM5 file has only a sheet called Sheet1 and does not work. Worth checking the supplement's current file names on the journal page. Source files and licences are in `data/DATA_SOURCES.md`; columns are in `data/DATA_DICTIONARY.md`.
+
+Tests (no GPU, a few seconds): `python -m pytest -q`. They check the dataset's counts and label rules, the cluster file (634 proteins, 571 clusters, largest 7, 11 mixed-class) and that no cluster is split across folds in any of the 10 repeats. The same tests run on every push (`.github/workflows/tests.yml`).
 
 ## Scripts (`code/`)
-
-Run from the folder that holds the dataset (copy `data/model_ready_dataset_v6.csv` there; the scripts read `model_ready_dataset_v6.csv` and `by_label/labeled_cdhit40%.clstr` by relative path). The `../code/` paths in the script headers assume a sibling `fasta/` working folder.
 
 | Script | Purpose |
 |---|---|
@@ -29,8 +44,9 @@ Run from the folder that holds the dataset (copy `data/model_ready_dataset_v6.cs
 | `exp4_family.py`, `exp6_domain_strata.py` | Domain-grouped evaluation and domain strata (exploratory) |
 | `exp3_null.py` | Random-pathway control (post hoc): ECM replaced by other Reactome pathways; needs the MSigDB Reactome gene-set file and an HGNC table as inputs |
 | `build_labels.py` | Rebuilds the evidence flags (CellAge, replicative-senescence signatures, GenAge, SenMayo, Reactome ECM core and extended) and the four groups from the downloaded resources. Run on the same input files, it gave the same flags and groups as `model_ready_dataset_v6.csv` for all 2,929 proteins (498 Class A, 98 Class B, 38 Overlap, 2,295 Unlabeled; 0 differences). It was written after the analysis to document label construction; the labels used in the analysis came from the dataset file, not from this script |
-| `make_folds.py` | Builds the stratified grouped folds (5 folds, 10 repeats, seeds 0 to 9) from the CD-HIT clusters |
-| `run_stage1.sh`, `run_stage3.sh`, `run_stage4.sh`, `run_final_controls.sh` | MCNN settings sweeps (windows, filters, hidden units) and the final-configuration controls, all on the same folds as the evaluation |
+| `prepare_inputs.py` | Writes the two FASTA files from the dataset (byte-identical to the files used on the server) |
+| `make_folds.py` | Rebuilds the stratified grouped folds (5 folds, 10 repeats, seeds 0 to 9) from the CD-HIT clusters and checks them against `pipeline.make_folds` |
+| `run_single_windows_reconstructed.sh`, `run_stage1.sh`, `run_stage3.sh`, `run_stage4.sh`, `run_final_controls.sh` | MCNN settings sweeps (single windows, window combinations, filters, hidden units) and the final-configuration controls, all on the same folds as the evaluation. The first is a reconstruction (see above) |
 | `fix_model_role.py` | Corrects a stale descriptive column in the dataset files; does not affect any result |
 
 ## Clustering
@@ -39,12 +55,16 @@ CD-HIT 4.8.1 at 40% sequence identity on the 634 labeled proteins, run as `cd-hi
 
 ## Environment
 
-Python 3.11.15, scikit-learn 1.9.0, PyTorch 2.13.0 (CUDA 13.0 build), NumPy 2.0.2, pandas 2.3.3, SciPy 1.17.1.
+Python 3.11.15, scikit-learn 1.9.0, PyTorch 2.13.0 (CUDA 13.0 build), NumPy 2.0.2, pandas 2.3.3, SciPy 1.17.1 on the analysis server. Versions of `fair-esm`, `joblib` and `openpyxl` were not recorded. The tests also ran on newer versions of these libraries (Python 3.13, pandas 3, NumPy 2.5).
 
 ## Caveats
 
 - MCNN settings were chosen in stages on the same folds used for evaluation, so MCNN results are optimistic.
 - Only one language model (ESM-2, 650M parameters) was evaluated.
+
+## Use of AI assistance
+
+An AI model (Claude, Anthropic) was used to help with code, checking and manuscript drafting. The author reviewed the outputs and takes responsibility for them. The wording of the manuscript's AI-use statement is authoritative.
 
 ## Licence
 

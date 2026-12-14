@@ -13,7 +13,7 @@ NEW = {'Class A': 'labeled: trained and tested (Class A)',
        'Unlabeled': 'unlabeled: locked, never used as negatives, not scored'}
 
 for path in sys.argv[1:]:
-    d = pd.read_csv(path, low_memory=False)
+    d = pd.read_csv(path, dtype=str, keep_default_na=False)  # keep every value as text; 'NA' or 'None' in names must not become empty
     assert set(d.group.unique()) == set(NEW), f'unexpected group values in {path}: {d.group.unique()}'
     shutil.copyfile(path, path + '.bak_model_role')
     d['model_role'] = d.group.map(NEW)

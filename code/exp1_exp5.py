@@ -24,7 +24,7 @@ ap.add_argument('--boot', type=int, default=500); ap.add_argument('--repeats', t
 a = ap.parse_args(); R = a.repeats
 df, lab, y, grp = P.load()
 Xs, sp = P.seq_feats(lab); terms, vocab = P.loc_vocab(lab); Xa = P.ann_feats(lab, terms, vocab, sp)
-z = np.load(a.features, allow_pickle=True)
+z = np.load(a.features, allow_pickle=False)
 E = pd.DataFrame(z['X'], index=z['acc']).reindex(lab.uniprot_accession).values
 assert not np.isnan(E).any()
 folds = P.make_folds(y, grp, range(R))

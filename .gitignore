@@ -1,5 +1,17 @@
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+.pytest_cache/
+.venv/
+venv/
+.DS_Store
 *.npy
 *.npz
+*.bak*
+*.log
+nohup.out
+# local work folder written by code/prepare_inputs.py
+work/
+# credentials must never be committed
+.env
+.git-credentials

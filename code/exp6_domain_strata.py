@@ -28,7 +28,7 @@ y = np.asarray(y); grp = np.asarray(grp); n = len(y)
 print('class counts', np.bincount(y))
 assert list(np.bincount(y)) == [498, 98, 38], 'class order differs from A, B, Overlap: check P.load()'
 Xs, sp = P.seq_feats(lab); terms, vocab = P.loc_vocab(lab); Xa = P.ann_feats(lab, terms, vocab, sp)
-z = np.load(a.features, allow_pickle=True)
+z = np.load(a.features, allow_pickle=False)
 E = pd.DataFrame(z['X'], index=z['acc']).reindex(lab.uniprot_accession).values
 assert not np.isnan(E).any()
 feats = {'SP+length+composition': Xs, 'Annotation (UniProt location)': Xa, 'ESM-2, linear classifier': E}

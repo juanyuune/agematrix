@@ -1,0 +1,9 @@
+# Versions reported for the analysis server (Python 3.11.15). Entries without a version were not recorded.
+numpy==2.0.2
+pandas==2.3.3
+scipy==1.17.1
+scikit-learn==1.9.0
+torch==2.13.0      # CUDA 13.0 build; needed only for the embedding and MCNN steps
+fair-esm           # version not recorded; provides esm.pretrained.esm2_t33_650M_UR50D (embedding step only)
+joblib             # version not recorded; used by exp3_null.py
+openpyxl           # version not recorded; used by build_labels.py to read the SenMayo workbook
