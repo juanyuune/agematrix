@@ -9,7 +9,7 @@ This is an evaluation study, not a predictor. It asks whether protein sequence (
 The dataset, the labeling script, the CD-HIT cluster file and the analysis scripts are here. Not included:
 
 - the code that cleans the Olink assay list (Supplementary Table 2) and retrieves sequences from UniProt; `build_labels.py` starts from the cleaned list of 2,929 accessions;
-- the Pfam table `domains/uniprot_pfam.tsv` (needed by `exp4_family.py` and `exp6_domain_strata.py`) and the saved fold files, which are not in the repository;
+- the Pfam table `domains/uniprot_pfam.tsv` (needed by `exp4_family.py`, `exp6_domain_strata.py` and `exp8` to `exp13`), the external-set tables and saved external predictions that `exp9` and `exp10` read (`external/`), and the saved fold files, which are not in the repository;
 - the scripts that produced the supplementary tables and Figures 1 to 5, and the per-fold predictions;
 - the single-window MCNN sweep (stage 1 of Supplementary Table 11), which was run by hand. `code/run_single_windows_reconstructed.sh` is a reconstruction from the table note, not the original command.
 
@@ -49,6 +49,11 @@ Tests (no GPU, a few seconds): `python -m pytest -q`. They check the dataset's c
 | `run_single_windows_reconstructed.sh`, `run_stage1.sh`, `run_stage3.sh`, `run_stage4.sh`, `run_final_controls.sh` | MCNN settings sweeps (single windows, window combinations, filters, hidden units) and the final-configuration controls, all on the same folds as the evaluation. The first is a reconstruction (see above) |
 | `mcnn_nested.py` | MCNN with nested cross-validation (architecture chosen inside each outer training set), so the outer scores are not optimistic from tuning on the evaluation folds |
 | `exp7_sensitivity.py` | Class and cluster counts, cluster-bootstrap intervals per class, and the linear-model comparison with the Overlap proteins removed |
+| `exp8_pfam_and_split.py` | Pfam-domain-only baselines, and grouped against random (cluster-ignoring) folds with the same models (post hoc); also the base for `exp11` |
+| `exp9_external_pfam.py`, `exp10_shared_domain.py` | Pfam baselines on the external test, and the same comparison restricted to external proteins that share a domain with the training vocabulary (post hoc; they reuse `evaluate()` from `external_test.py` and the saved external predictions) |
+| `exp11_intervals.py` | Cluster-bootstrap intervals for the increase in MCC when clusters are ignored and for the internal ESM-2 minus Pfam AUC differences (post hoc; reuses `exp8`) |
+| `exp12_classB_size.py` | Thins the Class B proteins in each training set to 100%, 50% and 27% in the main grouped folds (post hoc) |
+| `exp13_nearest_neighbor.py` | 1-nearest-neighbour baselines on ESM-2 cosine and Pfam Jaccard similarity (post hoc) |
 | `nested_paired.py` | Paired cluster-bootstrap intervals comparing the nested-CV MCNN with the ESM-2 linear model and the baseline (post hoc; needs the saved `mcnn_nested/oof_repeat*.npy`) |
 | `fix_model_role.py` | Corrects a stale descriptive column in the dataset files; does not affect any result |
 
