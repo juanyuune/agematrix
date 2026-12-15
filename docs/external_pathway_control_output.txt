@@ -1,0 +1,39 @@
+external after the filter against all Olink proteins: Class A 270, Class B 115, pathway-positive rows 7379
+pathways retained: 22 of 22; dropped (fewer than 30 external positives): []
+
+ECM reference: {'set': 'REAL_ECM', 'n_train_pos': 98, 'n_train_neg': 498, 'n_ext_pos': 115, 'n_ext_neg': 270, 'sp_frac_ext_pos': np.float64(0.704), 'esm2_AUC': 0.92, 'esm2_MCC': 0.685, 'baseline_AUC': 0.768, 'baseline_MCC': 0.359, 'AUC_gain': 0.152, 'MCC_gain': 0.325}
+
+Pathway tasks:
+                                                                              set  n_train_pos  n_train_neg  n_ext_pos  n_ext_neg  sp_frac_ext_pos  esm2_AUC  esm2_MCC  baseline_AUC  baseline_MCC  AUC_gain  MCC_gain
+                                                 RNA_POLYMERASE_II_TRANSCRIPTION           86          410        838        249            0.007     0.796     0.371         0.737         0.358     0.058     0.012
+                                                     DEVELOPMENTAL_CELL_LINEAGES           53          476         55        270            0.273     0.655     0.214         0.574         0.080     0.081     0.134
+                                                           MAPK1_MAPK3_SIGNALING           54          467        112        267            0.062     0.767     0.414         0.559         0.088     0.208     0.326
+                                                      NERVOUS_SYSTEM_DEVELOPMENT           91          480        295        265            0.098     0.792     0.421         0.512         0.009     0.280     0.412
+                                                              INFECTIOUS_DISEASE          157          431        755        248            0.113     0.730     0.290         0.602         0.164     0.128     0.125
+                                              CLASS_A_1_RHODOPSIN_LIKE_RECEPTORS           51          480        236        267            0.165     0.986     0.908         0.844         0.583     0.142     0.326
+                                                      VESICLE_MEDIATED_TRANSPORT          115          467        462        265            0.165     0.825     0.465         0.620         0.197     0.205     0.268
+DISEASES_OF_SIGNAL_TRANSDUCTION_BY_GROWTH_FACTOR_RECEPTORS_AND_SECOND_MESSENGERS           70          446        194        267            0.093     0.652     0.214         0.569         0.170     0.084     0.045
+                                                             SARS_COV_INFECTIONS           51          475        278        262            0.259     0.714     0.360         0.590         0.153     0.124     0.206
+                               SIGNALING_BY_RHO_GTPASES_MIRO_GTPASES_AND_RHOBTB3           80          478        409        259            0.029     0.819     0.436         0.735         0.359     0.084     0.077
+                                             CYTOKINE_SIGNALING_IN_IMMUNE_SYSTEM          176          404        319        259            0.107     0.736     0.348         0.527         0.024     0.209     0.324
+                                                                      HEMOSTASIS          136          460        301        260            0.292     0.743     0.368         0.394        -0.182     0.349     0.550
+                                                          ADAPTIVE_IMMUNE_SYSTEM          179          453        618        251            0.173     0.779     0.361         0.523         0.014     0.256     0.347
+                                   PLATELET_ACTIVATION_SIGNALING_AND_AGGREGATION           64          481        101        267            0.188     0.687     0.317         0.493        -0.047     0.193     0.363
+                                                          DISEASES_OF_METABOLISM           59          489        156        263            0.263     0.767     0.486         0.714         0.282     0.054     0.204
+                                                        NEUTROPHIL_DEGRANULATION          135          460        194        261            0.180     0.683     0.257         0.601         0.130     0.082     0.127
+                                       METABOLISM_OF_AMINO_ACIDS_AND_DERIVATIVES           50          491        259        268            0.012     0.867     0.546         0.771         0.457     0.096     0.089
+        IMMUNOREGULATORY_INTERACTIONS_BETWEEN_A_LYMPHOID_AND_A_NON_LYMPHOID_CELL           70          493         80        269            0.938     0.997     0.951         0.963         0.691     0.033     0.260
+                                                    TRANSPORT_OF_SMALL_MOLECULES           71          487        537        257            0.086     0.859     0.520         0.735         0.335     0.124     0.185
+                                          SIGNALING_BY_RECEPTOR_TYROSINE_KINASES           97          444        186        260            0.140     0.675     0.271         0.581         0.108     0.094     0.164
+                                                   CELLULAR_RESPONSES_TO_STIMULI           98          432        471        249            0.034     0.721     0.323         0.705         0.251     0.017     0.072
+                                                            METABOLISM_OF_LIPIDS          101          471        523        250            0.061     0.820     0.432         0.739         0.325     0.081     0.107
+
+=== External ECM contrast against 22 pathway contrasts ===
+    statistic  external ECM  null median  null 2.5%  null 97.5%  null max  rank of ECM (1 = highest)  empirical P (one-sided)
+    esm2_AUC         0.920        0.767      0.654       0.991     0.997                          3                    0.130
+baseline_AUC         0.768        0.601      0.446       0.901     0.963                          4                    0.174
+    AUC_gain         0.152        0.110      0.025       0.313     0.349                          8                    0.348
+    esm2_MCC         0.685        0.369      0.214       0.929     0.951                          3                    0.130
+    MCC_gain         0.325        0.194      0.029       0.477     0.550                          7                    0.304
+
+Prediction fixed in advance: ECM inside the pathway distribution (empirical P above 0.05).

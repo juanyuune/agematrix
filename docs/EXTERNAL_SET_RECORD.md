@@ -52,3 +52,15 @@ E_matched (432 proteins: Class A 287, Class B 121, Overlap 24; 387 clusters), 95
 E_all (1,740 proteins, Class A 1,595; secondary): three-class MCC 0.547 against 0.421 and 0.387; Class A versus Class B AUC 0.955
 against 0.877 and 0.897; macro AUC difference +0.020 [-0.026, 0.068].
 Not yet run: the random-pathway control on the external set, the reverse direction, and the MCNN (all secondary in the protocol).
+
+## Result of the random-pathway control on the external set (15 December 2026)
+`code/external_pathway_control.py` (commit 272f96f; details in protocol clarifications 4 to 7) was run once. Complete output:
+`docs/external_pathway_control_output.txt`. External proteins were filtered at 40% against all 2,929 Olink proteins: Class A 270, Class B 115,
+and 22 of 22 pathways kept (at least 55 external positives each). New ESM-2 650M embeddings were made for 4,288 proteins.
+- External ECM contrast (Class B 115 against Class A 270): ESM-2 AUC 0.920, baseline 0.768, gain 0.152.
+- ESM-2 AUC of ECM against the 22 pathways: rank 3 of 23, empirical P 0.130 (the pathways ranked above ECM were class A rhodopsin-like receptors
+  and immunoregulatory interactions). AUC gain: rank 8, P 0.348. MCC gain: rank 7, P 0.304. Baseline AUC: rank 4, P 0.174.
+- The prediction fixed in advance (ECM inside the pathway distribution, P above 0.05) held for every statistic.
+- All 22 pathway contrasts had a positive AUC gain over the baseline (range 0.017 to 0.349, median 0.110).
+- Caveats: most external pathway positives are intracellular (signal-peptide fraction 0.01 to 0.31 except one pathway at 0.94), the negatives are
+  the same 270 Class A proteins in every task, and no intervals were computed for individual pathway contrasts.
