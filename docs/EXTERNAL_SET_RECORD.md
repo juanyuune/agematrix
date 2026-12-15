@@ -64,3 +64,14 @@ and 22 of 22 pathways kept (at least 55 external positives each). New ESM-2 650M
 - All 22 pathway contrasts had a positive AUC gain over the baseline (range 0.017 to 0.349, median 0.110).
 - Caveats: most external pathway positives are intracellular (signal-peptide fraction 0.01 to 0.31 except one pathway at 0.94), the negatives are
   the same 270 Class A proteins in every task, and no intervals were computed for individual pathway contrasts.
+
+## Post hoc domain-strata analysis on E_matched (15 December 2026; exploratory, no pass or fail)
+`code/external_domain_strata.py` (commit 894cc4c) was run once; full output in `docs/external_domain_strata_output.txt`. Pfam annotations came from UniProt
+(field `xref_pfam`, reviewed human proteins). Strata by the number of the 634 training proteins sharing a Pfam domain: 0 relatives (n 202; Class A 176,
+Class B 20, Overlap 6), 1 to 5 (n 115; 73, 34, 8), 6 or more (n 115; 38, 67, 10).
+- 0 relatives: ESM-2 three-class MCC 0.230, difference from the better baseline +0.028 (95% interval -0.203 to 0.274); A versus B AUC 0.830 against 0.713,
+  difference +0.117 (0.016 to 0.217; 97.5% interval 0.001 to 0.233). Class B has exactly 20 proteins, the minimum set in advance.
+- 1 to 5: MCC 0.463, difference +0.261 (-0.039 to 0.534); AUC 0.889, difference +0.173 (0.030 to 0.292).
+- 6 or more: MCC 0.415, difference +0.266 (0.099 to 0.436); AUC 0.916, difference +0.117 (0.031 to 0.208).
+- Open check: all 779 training-set domains were "retained" at the limit of 20 proteins, so the size limit removed nothing. Not yet verified.
+- "Better baseline" in this script is chosen inside each stratum, which differs from the protocol's rule (higher estimate on the whole unresampled set).

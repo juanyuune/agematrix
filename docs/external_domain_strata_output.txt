@@ -1,0 +1,44 @@
+training proteins 634; Pfam domains in them 779; retained (carried by at most 20) 779
+external proteins 432; with no Pfam entry 5
+
+== stratum 0: 0 relatives == n = 202 {'Class A': 176, 'Class B': 20, 'Overlap': 6}; no Pfam entry: 5
+    metric model  point  lo95  hi95  n_draws
+      MCC3  ESM2  0.230 0.040 0.432     2000
+      MCC3  SPLC  0.202 0.050 0.327     2000
+      MCC3   LOC  0.149 0.004 0.289     2000
+AUC_A_vs_B  ESM2  0.830 0.714 0.921     2000
+AUC_A_vs_B  SPLC  0.659 0.479 0.836     2000
+AUC_A_vs_B   LOC  0.713 0.599 0.816     2000
+    metric  comparison  is_better_baseline  point   lo95  hi95  lo975  hi975  n_draws
+      MCC3 ESM2 - SPLC                True  0.028 -0.203 0.274 -0.233  0.312     2000
+      MCC3  ESM2 - LOC               False  0.081 -0.118 0.278 -0.146  0.304     2000
+AUC_A_vs_B ESM2 - SPLC               False  0.170  0.017 0.339 -0.007  0.359     2000
+AUC_A_vs_B  ESM2 - LOC                True  0.117  0.016 0.217  0.001  0.233     2000
+
+== stratum 1: 1 to 5 relatives == n = 115 {'Class A': 73, 'Class B': 34, 'Overlap': 8}; no Pfam entry: 0
+    metric model  point   lo95  hi95  n_draws
+      MCC3  ESM2  0.463  0.271 0.637     2000
+      MCC3  SPLC  0.106 -0.053 0.279     2000
+      MCC3   LOC  0.202  0.021 0.407     2000
+AUC_A_vs_B  ESM2  0.889  0.796 0.956     2000
+AUC_A_vs_B  SPLC  0.563  0.442 0.691     2000
+AUC_A_vs_B   LOC  0.716  0.609 0.832     2000
+    metric  comparison  is_better_baseline  point   lo95  hi95  lo975  hi975  n_draws
+      MCC3 ESM2 - SPLC               False  0.357  0.105 0.596  0.074  0.622     2000
+      MCC3  ESM2 - LOC                True  0.261 -0.039 0.534 -0.076  0.584     2000
+AUC_A_vs_B ESM2 - SPLC               False  0.326  0.215 0.427  0.203  0.443     2000
+AUC_A_vs_B  ESM2 - LOC                True  0.173  0.030 0.292  0.010  0.304     2000
+
+== stratum 2: 6 or more relatives == n = 115 {'Class A': 38, 'Class B': 67, 'Overlap': 10}; no Pfam entry: 0
+    metric model  point   lo95  hi95  n_draws
+      MCC3  ESM2  0.415  0.274 0.549     2000
+      MCC3  SPLC  0.149  0.011 0.292     2000
+      MCC3   LOC  0.034 -0.104 0.168     2000
+AUC_A_vs_B  ESM2  0.916  0.845 0.974     2000
+AUC_A_vs_B  SPLC  0.799  0.700 0.882     2000
+AUC_A_vs_B   LOC  0.770  0.672 0.861     2000
+    metric  comparison  is_better_baseline  point  lo95  hi95  lo975  hi975  n_draws
+      MCC3 ESM2 - SPLC                True  0.266 0.099 0.436  0.071  0.460     2000
+      MCC3  ESM2 - LOC               False  0.380 0.218 0.554  0.195  0.578     2000
+AUC_A_vs_B ESM2 - SPLC                True  0.117 0.031 0.208  0.016  0.221     2000
+AUC_A_vs_B  ESM2 - LOC               False  0.146 0.059 0.236  0.049  0.252     2000
