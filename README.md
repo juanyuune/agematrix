@@ -49,6 +49,7 @@ Tests (no GPU, a few seconds): `python -m pytest -q`. They check the dataset's c
 | `run_single_windows_reconstructed.sh`, `run_stage1.sh`, `run_stage3.sh`, `run_stage4.sh`, `run_final_controls.sh` | MCNN settings sweeps (single windows, window combinations, filters, hidden units) and the final-configuration controls, all on the same folds as the evaluation. The first is a reconstruction (see above) |
 | `mcnn_nested.py` | MCNN with nested cross-validation (architecture chosen inside each outer training set), so the outer scores are not optimistic from tuning on the evaluation folds |
 | `exp7_sensitivity.py` | Class and cluster counts, cluster-bootstrap intervals per class, and the linear-model comparison with the Overlap proteins removed |
+| `nested_paired.py` | Paired cluster-bootstrap intervals comparing the nested-CV MCNN with the ESM-2 linear model and the baseline (post hoc; needs the saved `mcnn_nested/oof_repeat*.npy`) |
 | `fix_model_role.py` | Corrects a stale descriptive column in the dataset files; does not affect any result |
 
 ## Clustering
