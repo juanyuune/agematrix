@@ -79,4 +79,13 @@ with the reason, written before the analysis continues. The external set is not 
 - No experimental validation is provided.
 
 ## Amendments
-(none)
+(no change to hypotheses, models, filters or cut-offs)
+
+Clarifications, 15 December 2026, written after the external set was built and before any model was run on it:
+1. H1's three-class MCC is computed on all three classes in E_matched, so the 24 Overlap proteins are scored as a class there. The
+   Overlap contrast (Class B versus Overlap) is not analysed, because Overlap has fewer than 30 proteins.
+2. H2 uses the three-class models trained once on all 634 proteins, with score P(B) / (P(A) + P(B)) on external Class A and Class B
+   proteins. Two-class models trained on the 596 Class A and Class B proteins are reported as a secondary analysis.
+3. "The better baseline" is the baseline with the higher point estimate of the same metric on the unresampled set, fixed before the
+   bootstrap. Decisions use the 1.25th to 98.75th percentiles of the paired difference, as above.
+The analysis code is `code/external_test.py`, committed before it is run on the external embeddings.
