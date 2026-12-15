@@ -89,3 +89,17 @@ Clarifications, 15 December 2026, written after the external set was built and b
 3. "The better baseline" is the baseline with the higher point estimate of the same metric on the unresampled set, fixed before the
    bootstrap. Decisions use the 1.25th to 98.75th percentiles of the paired difference, as above.
 The analysis code is `code/external_test.py`, committed before it is run on the external embeddings.
+
+Clarifications for the secondary random-pathway control, 15 December 2026, written before any pathway model was run on external proteins
+(the primary test above had already been run, with both hypotheses passing; this is stated so the order is clear):
+4. The control uses the 22 pathways that the seeded selection in `exp3_null.py` gives on the Olink data (`data/pathways_selected.csv`).
+5. Each task is trained once on the Olink panel as in `exp3_null.py` (pathway positives: in the pathway, not ECM core, not aging; negatives:
+   aging, not ECM core, not in the pathway) and scored once on external proteins: positives are external proteins in the pathway, not ECM core,
+   not aging; negatives are E_matched Class A proteins not in the pathway. The ECM reference is E_matched Class B against Class A.
+6. All external proteins in this control are filtered at 40% (CD-HIT-2D) against all 2,929 Olink proteins, not only the 634, because the
+   pathway tasks train on the whole panel. A pathway with fewer than 30 external positives after the filter is dropped.
+7. Statistics: AUC, MCC at 0.5 and the gain over the signal-peptide + length + composition baseline; the empirical P of the ECM value among
+   the pathway values is (1 + number at or above ECM) / (1 + number of pathways). The prediction (ECM inside the pathway distribution,
+   P above 0.05) applies to ESM-2 AUC and to the AUC gain; both are reported. Most external pathway positives are intracellular, so ESM-2 AUC
+   alone is confounded with secretion; the AUC gain over the baseline is the more informative of the two.
+Code: `code/external_pathway_members.py`, `code/external_pathway_control.py`.
