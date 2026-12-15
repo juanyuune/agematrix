@@ -103,3 +103,9 @@ Clarifications for the secondary random-pathway control, 15 December 2026, writt
    P above 0.05) applies to ESM-2 AUC and to the AUC gain; both are reported. Most external pathway positives are intracellular, so ESM-2 AUC
    alone is confounded with secretion; the AUC gain over the baseline is the more informative of the two.
 Code: `code/external_pathway_members.py`, `code/external_pathway_control.py`.
+
+Post hoc exploratory analysis, 15 December 2026, defined after the primary result was known (H1 and H2 passed) and before it was run:
+8. `code/external_domain_strata.py` stratifies the E_matched proteins by the number of the 634 training proteins that share a retained Pfam
+   domain (domain carried by at most 20 of the 634; strata 0, 1 to 5, 6 or more, as in `exp6_domain_strata.py`) and compares ESM-2 with the
+   better baseline inside each stratum, using the saved predictions (no refit). A stratum with fewer than 20 Class A or fewer than 20 Class B
+   proteins is not interpreted. It has no pass or fail and is labeled post hoc wherever it is reported.
