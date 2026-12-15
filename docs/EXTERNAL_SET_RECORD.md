@@ -36,3 +36,19 @@ E_all 7a5c4af90d7b3b785f16a3cc34a3712f0636f0e7e36300db49a4dde0f58eb965.
   `uniprot_accession` (one Olink row matches only through `uniprot_current`).
 
 No deviation from the protocol occurred. Code as run: `code/external_matched_set.py`.
+
+## Result of the pre-specified test (15 December 2026)
+`code/external_test.py` (commit 7ab40c1, protocol clarifications in the same commit) was run once on the server with 2,000 bootstrap draws:
+ESM-2 650M embeddings of the external proteins (UniProt 2026_04), models trained once on the 634 Olink proteins. The complete output is
+`docs/external_test_output.txt`. No setting was changed after the run.
+
+E_matched (432 proteins: Class A 287, Class B 121, Overlap 24; 387 clusters), 95% cluster-bootstrap intervals in brackets:
+- Three-class MCC: ESM-2 0.481 [0.390, 0.572]; signal peptide + length + composition 0.280 [0.192, 0.369]; UniProt location 0.257 [0.173, 0.339].
+- Class A versus Class B AUC: ESM-2 0.912 [0.875, 0.944]; baselines 0.768 and 0.793.
+- H1 (three-class MCC, ESM-2 minus the better baseline): +0.201, 97.5% interval [0.065, 0.337]: PASS.
+- H2 (Class A versus Class B AUC, ESM-2 minus the better baseline): +0.119, 97.5% interval [0.056, 0.188]: PASS.
+- Overlap (24 proteins, descriptive only): AUC ESM-2 0.646, baselines 0.696 and 0.652; ESM-2 minus signal-peptide baseline -0.050 [-0.182, 0.073].
+- Macro AUC, ESM-2 minus the better baseline: +0.072 [0.011, 0.130] (95%).
+E_all (1,740 proteins, Class A 1,595; secondary): three-class MCC 0.547 against 0.421 and 0.387; Class A versus Class B AUC 0.955
+against 0.877 and 0.897; macro AUC difference +0.020 [-0.026, 0.068].
+Not yet run: the random-pathway control on the external set, the reverse direction, and the MCNN (all secondary in the protocol).

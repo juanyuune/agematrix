@@ -1,0 +1,83 @@
+
+===== E_matched: 432 proteins, 387 clusters, {'Class A': 287, 'Class B': 121, 'Overlap': 24} =====
+     metric   model  point  lo95  hi95  n_draws
+       MCC3    ESM2  0.481 0.390 0.572     2000
+       MCC3    SPLC  0.280 0.192 0.369     2000
+       MCC3     LOC  0.257 0.173 0.339     2000
+ AUC_A_vs_B    ESM2  0.912 0.875 0.944     2000
+ AUC_A_vs_B    SPLC  0.768 0.704 0.834     2000
+ AUC_A_vs_B     LOC  0.793 0.734 0.849     2000
+  AUC_macro    ESM2  0.804 0.758 0.846     2000
+  AUC_macro    SPLC  0.732 0.678 0.783     2000
+  AUC_macro     LOC  0.731 0.677 0.782     2000
+      AUC_A    ESM2  0.892 0.854 0.925     2000
+      AUC_A    SPLC  0.768 0.709 0.828     2000
+      AUC_A     LOC  0.797 0.742 0.849     2000
+      AUC_B    ESM2  0.874 0.834 0.910     2000
+      AUC_B    SPLC  0.732 0.668 0.797     2000
+      AUC_B     LOC  0.744 0.688 0.800     2000
+AUC_Overlap    ESM2  0.646 0.534 0.748     2000
+AUC_Overlap    SPLC  0.696 0.597 0.786     2000
+AUC_Overlap     LOC  0.652 0.532 0.763     2000
+ AUC_A_vs_B ESM2_AB  0.912 0.872 0.945     2000
+ AUC_A_vs_B SPLC_AB  0.758 0.694 0.824     2000
+ AUC_A_vs_B  LOC_AB  0.798 0.739 0.854     2000
+     metric        comparison  is_better_baseline  point   lo95  hi95  lo975  hi975  n_draws
+       MCC3       ESM2 - SPLC                True  0.201  0.081 0.320  0.065  0.337     2000
+       MCC3        ESM2 - LOC               False  0.224  0.114 0.339  0.099  0.361     2000
+ AUC_A_vs_B       ESM2 - SPLC               False  0.144  0.087 0.202  0.079  0.213     2000
+ AUC_A_vs_B        ESM2 - LOC                True  0.119  0.062 0.179  0.056  0.188     2000
+  AUC_macro       ESM2 - SPLC                True  0.072  0.011 0.130  0.004  0.138     2000
+  AUC_macro        ESM2 - LOC               False  0.073  0.009 0.137  0.002  0.143     2000
+      AUC_A       ESM2 - SPLC               False  0.124  0.071 0.181  0.064  0.193     2000
+      AUC_A        ESM2 - LOC                True  0.095  0.045 0.149  0.039  0.158     2000
+      AUC_B       ESM2 - SPLC               False  0.142  0.080 0.204  0.071  0.211     2000
+      AUC_B        ESM2 - LOC                True  0.130  0.068 0.193  0.061  0.202     2000
+AUC_Overlap       ESM2 - SPLC                True -0.050 -0.182 0.073 -0.203  0.090     2000
+AUC_Overlap        ESM2 - LOC               False -0.006 -0.162 0.144 -0.184  0.167     2000
+ AUC_A_vs_B ESM2_AB - SPLC_AB               False  0.153  0.095 0.214  0.089  0.222     2000
+ AUC_A_vs_B  ESM2_AB - LOC_AB                True  0.114  0.060 0.171  0.053  0.180     2000
+
+H1 (MCC3), ESM2 minus better baseline (ESM2 - SPLC): difference 0.201, 97.5% interval [0.065, 0.337] -> PASS
+
+H2 (AUC_A_vs_B), ESM2 minus better baseline (ESM2 - LOC): difference 0.119, 97.5% interval [0.056, 0.188] -> PASS
+Overlap fewer than 30: Overlap contrast not analysed (per-class Overlap AUC above is descriptive only)
+
+===== E_all: 1740 proteins, 1559 clusters, {'Class A': 1595, 'Class B': 121, 'Overlap': 24} =====
+     metric   model  point  lo95  hi95  n_draws
+       MCC3    ESM2  0.547 0.465 0.622     2000
+       MCC3    SPLC  0.421 0.347 0.491     2000
+       MCC3     LOC  0.387 0.319 0.454     2000
+ AUC_A_vs_B    ESM2  0.955 0.931 0.975     2000
+ AUC_A_vs_B    SPLC  0.877 0.829 0.922     2000
+ AUC_A_vs_B     LOC  0.897 0.857 0.932     2000
+  AUC_macro    ESM2  0.893 0.856 0.929     2000
+  AUC_macro    SPLC  0.873 0.833 0.906     2000
+  AUC_macro     LOC  0.863 0.814 0.907     2000
+      AUC_A    ESM2  0.948 0.925 0.968     2000
+      AUC_A    SPLC  0.882 0.839 0.923     2000
+      AUC_A     LOC  0.898 0.861 0.933     2000
+      AUC_B    ESM2  0.939 0.916 0.961     2000
+      AUC_B    SPLC  0.860 0.814 0.905     2000
+      AUC_B     LOC  0.881 0.842 0.916     2000
+AUC_Overlap    ESM2  0.791 0.688 0.887     2000
+AUC_Overlap    SPLC  0.877 0.805 0.930     2000
+AUC_Overlap     LOC  0.809 0.683 0.916     2000
+ AUC_A_vs_B ESM2_AB  0.960 0.937 0.979     2000
+ AUC_A_vs_B SPLC_AB  0.873 0.826 0.918     2000
+ AUC_A_vs_B  LOC_AB  0.905 0.868 0.939     2000
+     metric        comparison  is_better_baseline  point   lo95  hi95  lo975  hi975  n_draws
+       MCC3       ESM2 - SPLC                True  0.126  0.029 0.228  0.017  0.244     2000
+       MCC3        ESM2 - LOC               False  0.160  0.063 0.260  0.048  0.277     2000
+ AUC_A_vs_B       ESM2 - SPLC               False  0.078  0.038 0.119  0.034  0.125     2000
+ AUC_A_vs_B        ESM2 - LOC                True  0.058  0.020 0.097  0.014  0.103     2000
+  AUC_macro       ESM2 - SPLC                True  0.020 -0.026 0.068 -0.032  0.075     2000
+  AUC_macro        ESM2 - LOC               False  0.030 -0.023 0.085 -0.029  0.096     2000
+      AUC_A       ESM2 - SPLC               False  0.067  0.029 0.105  0.025  0.112     2000
+      AUC_A        ESM2 - LOC                True  0.050  0.017 0.086  0.013  0.091     2000
+      AUC_B       ESM2 - SPLC               False  0.079  0.038 0.121  0.035  0.129     2000
+      AUC_B        ESM2 - LOC                True  0.058  0.017 0.099  0.011  0.104     2000
+AUC_Overlap       ESM2 - SPLC                True -0.086 -0.195 0.024 -0.215  0.043     2000
+AUC_Overlap        ESM2 - LOC               False -0.018 -0.157 0.130 -0.170  0.155     2000
+ AUC_A_vs_B ESM2_AB - SPLC_AB               False  0.088  0.045 0.129  0.040  0.135     2000
+ AUC_A_vs_B  ESM2_AB - LOC_AB                True  0.055  0.019 0.091  0.013  0.096     2000
