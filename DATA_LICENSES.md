@@ -10,6 +10,8 @@ This file records the licence of each external resource behind the released tabl
 | CellAge, GenAge, SenMayo (MSigDB), Reactome | label sources | each source's own terms | Only derived label columns are released; check each source's terms |
 | Olink Explore 3072 assay list (pQTLdata repository) | protein panel | not verified | The panel list itself is not redistributed here beyond UniProt accessions. Licence of the source repository still to be checked |
 
-Derived tables in this repository (labels, folds, cluster identifiers, Pfam presence matrix, result tables) are
+Derived tables in this repository (labels, folds, cluster identifiers, the UniProt Pfam cross-reference table `data/domains/uniprot_pfam.tsv`, the external cluster tables in `data/external/`, result tables including the pathway controls in `data/pathway_controls/`) are
 our own work built on the resources above. UniProt-derived columns carry the CC BY 4.0 attribution:
 The UniProt Consortium, UniProt: the Universal Protein Knowledgebase (https://www.uniprot.org/).
+
+The pathway-control tables hold Reactome pathway names (as in MSigDB 2026.2) with our metrics, not the gene sets. The licence of MSigDB and of the Reactome collection inside it was not re-read for this release; check it before reuse.

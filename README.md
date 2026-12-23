@@ -9,7 +9,7 @@ This is an evaluation study, not a predictor. It asks whether protein sequence (
 The dataset, the labeling script, the CD-HIT cluster file and the analysis scripts are here. Not included:
 
 - the code that cleans the Olink assay list (Supplementary Table 2) and retrieves sequences from UniProt; `build_labels.py` starts from the cleaned list of 2,929 accessions;
-- the Pfam table `domains/uniprot_pfam.tsv` (needed by `exp4_family.py`, `exp6_domain_strata.py` and `exp8` to `exp13`), the external-set tables and saved external predictions that `exp9` and `exp10` read (`external/`), the UniProt download `study_depth.tsv` written by `exp14_download_depth.py`, and the output files of the `exp3_null.py` rerun read by `exp15`, which are not in the repository (the wide fold table is: `data/splits/folds_5x10.csv`);
+- the saved external predictions, the ESM-2 embedding files, the UniProt downloads (`human_reviewed.tsv`, `pfam_reviewed.tsv`, `study_depth.tsv` written by `exp14_download_depth.py`) and the output files of the `exp3_null.py` rerun read by `exp15`. Released instead: the Pfam table (`data/domains/uniprot_pfam.tsv`), the external cluster and result tables (`data/external/`), the pathway-control result tables (`data/pathway_controls/`) and the wide fold table (`data/splits/folds_5x10.csv`). The scripts read these under the server layout (`../domains/`, `external/`), so copy them there or pass the paths;
 - the scripts that produced the supplementary tables and Figures 1 to 5, and the per-fold predictions;
 - the single-window MCNN sweep (stage 1 of Supplementary Table 11), which was run by hand. `code/run_single_windows_reconstructed.sh` is a reconstruction from the table note, not the original command.
 
@@ -61,8 +61,9 @@ Tests (no GPU, a few seconds): `python -m pytest -q`. They check the dataset's c
 | `fix_model_role.py` | Corrects a stale descriptive column in the dataset files; does not affect any result |
 | `oof_main.py` | Writes `oof_main_lr.npz`, the out-of-fold probabilities of the ESM-2 linear model and the signal peptide, length and composition baseline (10 repeats); read by `a2_boot.py` and `a3_nested10.py` (post hoc support script) |
 | `a1_family_coverage.py`, `a1_lofo.py` | Greedy Pfam family cover of each label group, and leave-one-family-out check for the 15 most frequent ECM families (post hoc) |
-| `a2_align.py`, `a2_boot.py` | Label transfer from the closest sequence relatives (phmmer) and paired cluster-bootstrap differences against the ESM-2 linear model and the baseline (post hoc; needs `a2/phmmer.tbl`, whose command line was not saved) |
+| `a2_align.py`, `a2_boot.py` | Label transfer from the closest sequence relatives (phmmer) and paired cluster-bootstrap differences against the ESM-2 linear model and the baseline (post hoc; needs `a2/phmmer.tbl`, made with `phmmer --tblout phmmer.tbl --noali -E 1000 --cpu 4 lab634.fa lab634.fa` (HMMER 3.4, as recorded in the table's footer); the table itself is not in the repository) |
 | `a3_nested10.py` | Nested selection of the regularization strength C inside the 5 x 10 outer folds (post hoc) |
+| `a7_mde.py` | Minimum detectable AUC for Class B against Overlap (98 versus 38 proteins) at 80% power; needs no data files (post hoc) |
 | `a4_pfam_table3.py`, `a4b_pfam_boot.py` | Pfam-only and combined baselines added to Table 3, and their cluster-bootstrap intervals for Figure 3 (post hoc) |
 
 ## Clustering
