@@ -23,7 +23,7 @@
 | `sig_any` | `sig_overexp` or `sig_underexp` | 0/1 |
 | `cellage_induces` | CellAge records for the gene all say senescence is induced | 0/1 |
 | `cellage_inhibits` | CellAge records all say senescence is inhibited | 0/1 |
-| `cellage_unclear` | CellAge records disagree or are unclear | 0/1 |
+| `cellage_unclear` | CellAge records for the gene are unclear (no gene in CellAge Build 3 has both Induces and Inhibits records) | 0/1 |
 | `cellage_any` | any of the three CellAge columns | 0/1 |
 | `aging_all` | `genage_human`, `sig_any`, `senmayo` or `cellage_any` | 0/1 |
 | `group` | Analysis group: Class A = `aging_all` and not `ecm_core`; Class B = `ecm_core` and not `aging_all`; Overlap = both; Unlabeled = neither | `Class A` (498), `Class B` (98), `Overlap` (38), `Unlabeled` (2,295) |

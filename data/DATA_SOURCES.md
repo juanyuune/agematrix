@@ -9,7 +9,7 @@ Unlabeled proteins are not used for training and are not negatives.
 | Source | Used for | Licence as stated by the provider |
 |---|---|---|
 | UniProtKB, release 2026_04 | sequences, names, signal peptide, subcellular location | CC BY 4.0 |
-| Human Ageing Genomic Resources (CellAge Build 3, GenAge human Build 21) | aging evidence flags | the HAGR legal page states Creative Commons Attribution 3.0 Unported for its data sheets and asks users to cite the HAGR papers |
+| Human Ageing Genomic Resources (CellAge Build 3, GenAge human Build 21) | aging evidence flags | the HAGR legal page states Creative Commons Attribution 3.0 Unported for its data sheets and asks users to cite the HAGR papers; the Build 3 table used here is included unchanged as `data/sources/cellage3.tsv` |
 | MSigDB v2026.2.Hs (SenMayo set, Reactome sets) | SenMayo flag, ECM annotation flags | CC BY 4.0 with extra terms for some collections (KEGG, BioCarta), which are not used here. Reactome states CC0 for its annotation files |
 | HGNC complete set | identifier mapping only, not redistributed | CC0 |
 | pQTLdata (Olink Explore 3072 assay list, commit 327ceaef) | assay identifiers (UniProt accessions) | the R package is listed as MIT. Olink's own terms for its panel list were not found (a search on 14 December 2026 found only the statement "For Research Use Only" on its product pages and a non-commercial licence line on some other panel documents). The Explore 384 sub-panel column and the Olink assay identifier column are left out of this public copy for that reason; both are in Supplementary Data 1 |
