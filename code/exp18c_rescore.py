@@ -2,7 +2,7 @@ import numpy as np, pandas as pd
 from sklearn.metrics import matthews_corrcoef as mcc, roc_auc_score as auc
 z = np.load('oof_main_lr.npz', allow_pickle=True); y = z['y'].astype(int); acc = z['acc']
 h = pd.read_csv('crossfold_hits.csv'); idx = {a: i for i, a in enumerate(acc)}
-reps = sorted(pd.read_csv('by_label/folds_5x10.csv').repeat.unique()); print('repeats', reps)
+reps = sorted(pd.read_csv('by_label/folds_5x10_long.csv').repeat.unique()); print('repeats', reps)
 def run(name, mode):
     r = []
     for k, rep in enumerate(reps):

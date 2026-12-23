@@ -6,7 +6,7 @@ seq = {}
 for r in SeqIO.parse('by_label/labeled_634.fasta', 'fasta'):
     for t in re.split(r'[|\s]', r.id):
         if t in acc: seq[t] = str(r.seq); break
-fo = pd.read_csv('by_label/folds_5x10.csv')
+fo = pd.read_csv('by_label/folds_5x10_long.csv')
 def hits(tr, te, d):
     for n, ids in (('tr', tr), ('te', te)):
         with open(f'{d}/{n}.fa', 'w') as fh: fh.write(''.join(f'>{i}\n{seq[i]}\n' for i in ids))

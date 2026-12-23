@@ -8,7 +8,7 @@ for r in SeqIO.parse('by_label/labeled_634.fasta', 'fasta'):
         if t in acc:
             seq[t] = str(r.seq); break
 print('sequences matched', len(seq), 'of', len(acc))
-fo = pd.read_csv('by_label/folds_5x10.csv')
+fo = pd.read_csv('by_label/folds_5x10_long.csv')
 def run(tr, te, d):
     for n, ids in (('tr', tr), ('te', te)):
         with open(f'{d}/{n}.fa', 'w') as fh:
