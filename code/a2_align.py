@@ -1,5 +1,5 @@
 # a2 (post hoc): label transfer from the closest sequence relatives. Run from the fasta folder.
-# Needs ../a2/phmmer.tbl (phmmer, HMMER 3.4, all 634 labeled sequences against each other, --noali -E 1000, tabular output;
+# Needs ../a2/phmmer.tbl (phmmer, HMMER 3.4, query and target both a2/lab634.fa = the 634 labeled sequences, --noali -E 1000, tabular output;
 # the exact command line was not saved in this repository) and folds_5x10.csv. Writes ../a2/oof_align.npz.
 import os, sys, numpy as np, pandas as pd
 from sklearn.metrics import roc_auc_score, matthews_corrcoef

@@ -1,6 +1,6 @@
 # a3 (post hoc): nested selection of the regularization strength C (grid 0.001 to 10, 3-fold grouped inner CV, MCC)
 # inside the 5x10 outer folds, for AgeMatrix-LR and the baseline. Run from the fasta folder: python ../code/a3_nested10.py 10
-# Needs folds_5x10.csv and oof_main_lr.npz (fixed-C out-of-fold probabilities). Writes ../a2/oof_nestedC.npz.
+# Needs folds_5x10.csv and oof_main_lr.npz (fixed-C out-of-fold probabilities, written by oof_main.py). Writes ../a2/oof_nestedC.npz.
 import os, sys, numpy as np, pandas as pd
 from sklearn.model_selection import StratifiedGroupKFold
 from sklearn.linear_model import LogisticRegression

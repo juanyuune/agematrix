@@ -1,6 +1,6 @@
 # a2 (post hoc): paired cluster-bootstrap differences, phmmer label transfer against AgeMatrix-LR and the baseline.
 # Run from the fasta folder. Needs oof_main_lr.npz (out-of-fold probabilities of the main models, keys y, grp, ESM2, SPLC)
-# and ../a2/oof_align.npz from a2_align.py.
+# (written by oof_main.py) and ../a2/oof_align.npz from a2_align.py.
 import os, sys, numpy as np
 from sklearn.metrics import matthews_corrcoef as mcc, roc_auc_score as auc
 m = np.load('oof_main_lr.npz', allow_pickle=True); a = np.load('../a2/oof_align.npz')
