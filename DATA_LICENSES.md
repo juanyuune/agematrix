@@ -1,0 +1,15 @@
+# Data sources and licences
+
+This file records the licence of each external resource behind the released tables. It was written on
+23 December 2026 from the resources' own statements as read at that time; check the linked pages before reuse.
+
+| Resource | Used for | Licence as stated | Status |
+|---|---|---|---|
+| UniProtKB/Swiss-Prot (release 2026_04) | sequences, signal peptide, location, Pfam cross-references | CC BY 4.0 for the copyrightable parts (UniProt Consortium) | Credit UniProt and state changes. Read from the UniProt FTP README and the UniProt papers; confirm at https://www.uniprot.org/help/license |
+| InterPro / Pfam | domain families | CC0 1.0 | Found in an earlier check; not re-read for the 2026 release |
+| CellAge, GenAge, SenMayo (MSigDB), Reactome | label sources | each source's own terms | Only derived label columns are released; check each source's terms |
+| Olink Explore 3072 assay list (pQTLdata repository) | protein panel | not verified | The panel list itself is not redistributed here beyond UniProt accessions. Licence of the source repository still to be checked |
+
+Derived tables in this repository (labels, folds, cluster identifiers, Pfam presence matrix, result tables) are
+our own work built on the resources above. UniProt-derived columns carry the CC BY 4.0 attribution:
+The UniProt Consortium, UniProt: the Universal Protein Knowledgebase (https://www.uniprot.org/).
