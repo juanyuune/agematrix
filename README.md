@@ -65,6 +65,8 @@ Tests (no GPU, a few seconds): `python -m pytest -q`. They check the dataset's c
 | `a3_nested10.py` | Nested selection of the regularization strength C inside the 5 x 10 outer folds (post hoc) |
 | `a7_mde.py` | Minimum detectable AUC for Class B against Overlap (98 versus 38 proteins) at 80% power; needs no data files (post hoc) |
 | `a4_pfam_table3.py`, `a4b_pfam_boot.py` | Pfam-only and combined baselines added to Table 3, and their cluster-bootstrap intervals for Figure 3 (post hoc) |
+| `a5_single_source.py` | Class A against Class B refitted for one aging source at a time (GenAge, the two signature directions, SenMayo, CellAge) and for all sources; AUC and MCC of the ESM-2 linear model and the baseline with cluster-bootstrap intervals; writes `a5_single_source.csv` (post hoc; run from the folder that holds `pipeline.py`, with `PYTHONPATH=.`) |
+| `a9_external_lencomp.py` | Length and composition of the external Class A, Class B and Overlap proteins, and a Class A subset matched to Class B on length; writes `external/E_lenmatched_clusters.csv`, which `external_test.py` and `exp9_external_pfam.py` then score (post hoc) |
 
 ## Clustering
 
